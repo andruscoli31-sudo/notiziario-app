@@ -1,6 +1,8 @@
 export type Theme = 'auto' | 'light' | 'dark';
 export type Animations = 'calm' | 'lively';
 export type Lang = 'it' | 'en';
+/** Lingua dei contenuti (può essere diversa da quella dell'interfaccia). */
+export type ContentLang = Lang | 'fr';
 
 export interface Geo {
   lat: number;
@@ -21,7 +23,7 @@ export interface Article {
   topics: string[];
   countries: string[]; // ISO 3166-1 alpha-2
   geo?: Geo;
-  language: Lang;
+  language: ContentLang;
   savedAt?: number;
   readAt?: number;
   /** 0..1, assegnata dalla fonte/server; usata dai bollettini. */
@@ -32,7 +34,7 @@ export interface Source {
   id: string;
   name: string;
   feedUrl: string;
-  language: Lang;
+  language: ContentLang;
   category: string;
   enabled: boolean;
   builtin: boolean;
@@ -76,6 +78,9 @@ export interface Settings {
   bulletinTimes: string[]; // fino a 3
   readerFontSize: number; // percentuale, 100 = normale
   lastCleanupAt?: number;
+  /** 'server' dopo il collegamento al Worker (articoli reali); 'sample' = dati di esempio. */
+  dataMode?: 'sample' | 'server';
+  lastSyncAt?: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -84,7 +89,7 @@ export const DEFAULT_SETTINGS: Settings = {
   animations: 'calm',
   language: 'it',
   retentionDays: 30,
-  bulletinTimes: ['07:00', '13:00', '19:00'],
+  bulletinTimes: ['07:00', '20:00'],
   readerFontSize: 100,
 };
 

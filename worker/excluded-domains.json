@@ -1,0 +1,8 @@
+{
+  "_note": "Domini esclusi sempre (fonti personali comprese). Lista modificabile. Le regole 'tlds' bloccano ogni dominio con quel suffisso.",
+  "tlds": ["il"],
+  "domains": [
+    "jpost.com", "timesofisrael.com", "haaretz.com", "ynetnews.com", "i24news.tv", "israelhayom.com", "jns.org",
+    "rt.com", "sputniknews.com", "tass.com", "ria.ru", "globaltimes.cn", "cgtn.com", "presstv.ir", "kcna.kp"
+  ]
+}

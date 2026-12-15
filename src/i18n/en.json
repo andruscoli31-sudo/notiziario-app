@@ -1,7 +1,29 @@
 {
-  "app": { "name": "Newsroom", "sample": "Sample data", "loading": "Loading…" },
-  "nav": { "main": "Main navigation", "feed": "News", "sections": "Sections", "map": "Map", "saved": "Saved", "bulletins": "Bulletins", "settings": "Settings" },
-  "common": { "back": "Back", "close": "Close", "add": "Add", "remove": "Remove", "on": "On", "off": "Off", "search": "Search", "cancel": "Cancel", "open": "Open" },
+  "app": {
+    "name": "Newsroom",
+    "sample": "Sample data",
+    "loading": "Loading…"
+  },
+  "nav": {
+    "main": "Main navigation",
+    "feed": "News",
+    "sections": "Sections",
+    "map": "Map",
+    "saved": "Saved",
+    "bulletins": "Bulletins",
+    "settings": "Settings"
+  },
+  "common": {
+    "back": "Back",
+    "close": "Close",
+    "add": "Add",
+    "remove": "Remove",
+    "on": "On",
+    "off": "Off",
+    "search": "Search",
+    "cancel": "Cancel",
+    "open": "Open"
+  },
   "feed": {
     "empty": "No news to show. Check sources and topics in settings.",
     "area": "Area",
@@ -26,7 +48,12 @@
     "notFound": "Article not found (it may have been removed by automatic cleanup).",
     "source": "Source"
   },
-  "sections": { "title": "Sections", "empty": "No news in this section.", "count_one": "{{count}} article", "count_other": "{{count}} articles" },
+  "sections": {
+    "title": "Sections",
+    "empty": "No news in this section.",
+    "count_one": "{{count}} article",
+    "count_other": "{{count}} articles"
+  },
   "map": {
     "title": "Map",
     "hint": "Tap a pin to see the linked news.",
@@ -44,7 +71,14 @@
     "pin": "{{place}}: {{count}} articles",
     "customArea": "Custom area",
     "viewArea": "Current view",
-    "world": { "europe": "Europe", "africa": "Africa", "asia": "Asia", "northAmerica": "North America", "southAmerica": "South America", "oceania": "Oceania" }
+    "world": {
+      "europe": "Europe",
+      "africa": "Africa",
+      "asia": "Asia",
+      "northAmerica": "North America",
+      "southAmerica": "South America",
+      "oceania": "Oceania"
+    }
   },
   "saved": {
     "title": "Saved",
@@ -64,7 +98,8 @@
     "items": "In this bulletin",
     "gone": "Article no longer available",
     "at": "{{slot}}",
-    "criteria": "Selected for importance, topic variety and geographic coverage."
+    "criteria": "Selected for importance, topic variety and geographic coverage.",
+    "opened": "From the notification"
   },
   "settings": {
     "title": "Settings",
@@ -107,11 +142,38 @@
     "validation": {
       "empty": "Enter an address.",
       "invalid": "Invalid address.",
-      "protocol": "Only http or https addresses are allowed.",
+      "protocol": "Only https addresses are allowed.",
       "credentials": "The address must not contain a username or password.",
-      "duplicate": "This source is already in the list."
-    }
+      "duplicate": "This source is already in the list.",
+      "excluded": "This source is on the excluded list (Israeli or propaganda).",
+      "private": "Non-public address: not allowed."
+    },
+    "push": {
+      "title": "Notifications",
+      "explain": "Get an alert when the bulletin is ready, at the times you chose. Permission is requested only when you press the button. Only the device’s push subscription, time zone and times are sent to the server; articles and preferences stay here.",
+      "enable": "Enable notifications",
+      "disable": "Disable notifications",
+      "needsInstall": "On iPhone, notifications need iOS 16.4 or later and work only after adding the app to the Home Screen (Share → Add to Home Screen) and opening it from there.",
+      "unsupported": "This browser does not support push notifications.",
+      "denied": "Permission denied. You can re-enable it in the browser settings for this site.",
+      "error": "Notifications could not be enabled. Try again later.",
+      "syncNow": "Refresh now",
+      "synced": "Updated: {{articles}} new articles, {{bulletins}} new bulletins.",
+      "syncFailed": "Server unreachable: the data saved on this device is kept.",
+      "lastSync": "Last update: {{when}}"
+    },
+    "customSourceNoteServer": "https only. The address is sent to the server to read the feed; Israeli and propaganda sources are excluded.",
+    "dataLocalServer": "Articles, preferences, saved items and archive stay on this device. The server only receives source ids (and the addresses of custom ones) to read the feeds."
   },
-  "topics": { "geopolitics": "Geopolitics", "science": "Science & discoveries", "economy": "Economy", "environment": "Environment & climate" },
-  "time": { "now": "now", "min": "{{count}} min ago", "hours": "{{count}} h ago" }
+  "topics": {
+    "geopolitics": "Geopolitics",
+    "science": "Science & discoveries",
+    "economy": "Economy",
+    "environment": "Environment & climate"
+  },
+  "time": {
+    "now": "now",
+    "min": "{{count}} min ago",
+    "hours": "{{count}} h ago"
+  }
 }

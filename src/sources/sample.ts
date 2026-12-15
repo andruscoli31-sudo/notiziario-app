@@ -3,7 +3,7 @@
  * non attribuiscono contenuti a testate reali. In Fase 2 verranno sostituiti
  * dagli articoli normalizzati restituiti dal server (vedi types.ts).
  */
-import type { Lang, Source, Topic } from '../data/models';
+import type { ContentLang, Source, Topic } from '../data/models';
 import type { FeedRequest, FeedResponse, NewsApi, NormalizedArticle } from './types';
 
 const HOUR = 3_600_000;
@@ -34,7 +34,7 @@ interface Raw {
   g?: [number, number, string];
   h: number; // età in ore
   i: number; // importanza 0..1
-  l: Lang;
+  l: ContentLang;
   title: string;
   summary: string;
   body: string;
@@ -187,16 +187,19 @@ export function buildSampleArticles(now: number): NormalizedArticle[] {
 export const sampleApi: NewsApi = {
   async getFeed(req: FeedRequest): Promise<FeedResponse> {
     const now = Date.now();
-    const articles = buildSampleArticles(now).filter(
-      (a) => req.sources.includes(a.sourceId) && (req.since === undefined || a.publishedAt > req.since),
-    );
+    const articles = buildSampleArticles(now).filter((a) => req.sources.includes(a.sourceId));
     return { articles, fetchedAt: now };
   },
   async getLatestBulletin() {
-    return null; // in Fase 1 i bollettini sono generati localmente
+    return null; // in modalità esempio i bollettini sono generati localmente
+  },
+  async getVapidKey() {
+    throw new Error('Notifiche non disponibili senza server');
   },
   async subscribePush() {
     return { ok: false };
   },
+  async unsubscribePush() {
+    return { ok: true };
+  },
 };
-

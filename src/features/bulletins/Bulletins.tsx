@@ -1,5 +1,5 @@
-import { useMemo } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { db } from '../../data/db';
 import { useLive } from '../../data/useLive';
@@ -7,13 +7,25 @@ import { useSettings } from '../../app/providers';
 import { PageTransition } from '../../ui/motion';
 import { formatDate } from '../../ui/format';
 import type { Bulletin } from '../../data/models';
+import { api } from '../../sources/api';
+import { serverConfigured } from '../../sources/server';
+import { syncAll } from '../../data/sync';
 
 export default function Bulletins() {
   const { t } = useTranslation();
   const { language } = useSettings();
   const bulletins = useLive(() => db.bulletins.orderBy('createdAt').reverse().toArray(), []);
   const existing = useLive(async () => new Set(await db.articles.toCollection().primaryKeys()), []);
-  const [latest, ...archive] = bulletins ?? [];
+  const [params] = useSearchParams();
+  const openId = params.get('open');
+  // Aperta da una notifica: aggiorna dal server (se configurato) e mette in evidenza quel bollettino.
+  useEffect(() => {
+    if (openId && serverConfigured) void syncAll(db, api);
+  }, [openId]);
+  const all = bulletins ?? [];
+  const highlighted = openId ? all.find((b) => b.id === openId) : undefined;
+  const latest = highlighted ?? all[0];
+  const archive = all.filter((b) => b !== latest);
 
   const byDay = useMemo(() => {
     const groups = new Map<string, Bulletin[]>();
@@ -42,7 +54,7 @@ export default function Bulletins() {
       {bulletins && bulletins.length === 0 && <p className="empty">{t('bulletins.empty')}</p>}
       {latest && (
         <section aria-labelledby="latest-h">
-          <h2 id="latest-h" className="muted" style={{ fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{t('bulletins.latest')}</h2>
+          <h2 id="latest-h" className="muted" style={{ fontSize: '0.9rem', textTransform: 'uppercase', letterSpacing: '0.08em' }}>{highlighted ? t('bulletins.opened') : t('bulletins.latest')}</h2>
           <div className="bulletin" data-testid="latest-bulletin">
             <h3>{formatDate(latest.createdAt, language)} · {t('bulletins.at', { slot: latest.slot })}</h3>
             {body(latest)}

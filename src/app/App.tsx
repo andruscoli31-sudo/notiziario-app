@@ -1,5 +1,9 @@
 import { lazy, Suspense, useEffect, useState } from 'react';
 import { HashRouter, NavLink, Outlet, Route, Routes } from 'react-router-dom';
+import { db } from '../data/db';
+import { api } from '../sources/api';
+import { serverConfigured } from '../sources/server';
+import { syncAll } from '../data/sync';
 import { useTranslation } from 'react-i18next';
 import { bootstrap, startDailyMaintenance } from '../data/repo';
 import { Icon, type IconName } from '../ui/Icon';
@@ -44,6 +48,34 @@ function Layout() {
   );
 }
 
+/** Aggiorna dal server all'apertura e al ritorno in primo piano (al massimo ogni 5 minuti); apre i link delle notifiche. */
+function useServerSync(ready: boolean) {
+  useEffect(() => {
+    if (!ready) return;
+    let last = 0;
+    const run = () => {
+      if (!serverConfigured || Date.now() - last < 5 * 60_000) return;
+      last = Date.now();
+      void syncAll(db, api);
+    };
+    const onVisible = () => document.visibilityState === 'visible' && run();
+    const onMessage = (e: MessageEvent) => {
+      if (e.data?.type === 'open-hash' && typeof e.data.hash === 'string' && e.data.hash.startsWith('#/')) {
+        window.location.hash = e.data.hash;
+        last = 0;
+        run();
+      }
+    };
+    run();
+    document.addEventListener('visibilitychange', onVisible);
+    navigator.serviceWorker?.addEventListener('message', onMessage);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+      navigator.serviceWorker?.removeEventListener('message', onMessage);
+    };
+  }, [ready]);
+}
+
 export default function App() {
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -56,6 +88,7 @@ export default function App() {
       });
     return () => stop();
   }, []);
+  useServerSync(ready);
   if (!ready) return null;
   return (
     <Providers>

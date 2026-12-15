@@ -66,9 +66,11 @@ test.describe('flussi principali (dati di esempio)', () => {
     await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible();
 
-    // massimo tre orari
+    // default 07:00 e 20:00; si può arrivare a tre orari, non oltre
+    await expect(page.getByRole('button', { name: 'Remove time 20:00' })).toBeVisible();
+    await page.getByRole('button', { name: 'Add time' }).click();
     await expect(page.getByRole('button', { name: 'Add time' })).toHaveCount(0);
-    await page.getByRole('button', { name: 'Remove time 19:00' }).click();
+    await page.getByRole('button', { name: /Remove time 13:00|Remove time 19:00|Remove time 09:00/ }).click();
     await expect(page.getByRole('button', { name: 'Add time' })).toBeVisible();
     expect(errors).toEqual([]);
   });

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>ANSA.it - Mondo</title>
+    <item>
+      <title>Vertice a Bruxelles: accordo sull'energia tra i leader europei</title>
+      <link>https://example.test/ansa/1</link>
+      <guid>ansa-1</guid>
+      <pubDate>Mon, 15 Jun 2026 06:30:00 GMT</pubDate>
+      <description><![CDATA[<p>I leader europei hanno raggiunto un accordo sull'energia durante il vertice di Bruxelles. L'intesa riguarda reti e depositi condivisi.</p>]]></description>
+      <content:encoded><![CDATA[<p>I leader europei hanno raggiunto un accordo sull&#39;energia durante il vertice di Bruxelles.</p><p>L'intesa riguarda reti e depositi condivisi. Dettagli nei prossimi mesi.</p>]]></content:encoded>
+      <media:content url="https://example.test/img/ansa1.jpg" medium="image"><media:credit>Foto ANSA</media:credit></media:content>
+    </item>
+    <item>
+      <title>Giappone, la banca centrale lascia i tassi invariati</title>
+      <link>https://example.test/ansa/2</link>
+      <pubDate>Mon, 15 Jun 2026 05:00:00 GMT</pubDate>
+      <description>La Bank of Japan mantiene la politica monetaria. I mercati di Tokyo chiudono in rialzo.</description>
+    </item>
+    <item><title></title><link>https://example.test/ansa/vuoto</link></item>
+    <item><title>Voce con link non valido</title><link>javascript:alert(1)</link></item>
+  </channel>
+</rss>

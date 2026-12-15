@@ -1,0 +1,15 @@
+{
+  "_note": "Fonti approvate. 'verified' è true solo dopo aver letto il feed dal vivo con scripts/check-feeds.mjs. Reuters e AP non hanno feed RSS pubblici ufficiali: vedi 'unavailable'.",
+  "sources": [
+    { "id": "ansa", "name": "ANSA", "feedUrl": "https://www.ansa.it/sito/notizie/mondo/mondo_rss.xml", "language": "it", "category": "general", "defaultTopics": ["geopolitics"], "verified": false },
+    { "id": "bbc", "name": "BBC News", "feedUrl": "https://feeds.bbci.co.uk/news/world/rss.xml", "language": "en", "category": "general", "defaultTopics": ["geopolitics"], "verified": false },
+    { "id": "lemonde", "name": "Le Monde", "feedUrl": "https://www.lemonde.fr/rss/une.xml", "language": "fr", "category": "general", "defaultTopics": ["geopolitics"], "verified": false },
+    { "id": "ilpost", "name": "Il Post", "feedUrl": "https://www.ilpost.it/feed/", "language": "it", "category": "general", "defaultTopics": [], "verified": false },
+    { "id": "nature", "name": "Nature", "feedUrl": "https://www.nature.com/nature.rss", "language": "en", "category": "science", "defaultTopics": ["science"], "verified": false },
+    { "id": "science", "name": "Science", "feedUrl": "https://www.science.org/rss/news_current.xml", "language": "en", "category": "science", "defaultTopics": ["science"], "verified": false }
+  ],
+  "unavailable": [
+    { "id": "reuters", "name": "Reuters", "reason": "Reuters ha chiuso i feed RSS pubblici nel 2020; i feed attuali richiedono un accordo commerciale." },
+    { "id": "ap", "name": "Associated Press", "reason": "AP non offre feed RSS pubblici ufficiali; i contenuti passano da API a pagamento." }
+  ]
+}

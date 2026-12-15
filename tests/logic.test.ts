@@ -82,7 +82,7 @@ describe('bollettini', () => {
   it('ensureBulletins crea i bollettini degli slot trascorsi senza duplicarli', async () => {
     await seedIfEmpty(db, NOW);
     const n = await ensureBulletins(db, NOW, 1);
-    expect(n).toBe(3); // 07:00, 13:00, 19:00 sono trascorsi alle 20:00
+    expect(n).toBe(2); // 07:00 e 20:00 (default) sono trascorsi alle 20:00
     expect(await ensureBulletins(db, NOW, 1)).toBe(0);
     const b = await db.bulletins.toArray();
     expect(b.every((x) => x.articles.length > 0 && x.headlines.length === x.articles.length)).toBe(true);
@@ -135,9 +135,13 @@ describe('validazione URL feed', () => {
     expect(validateFeedUrl('  ')).toEqual({ ok: false, error: 'empty' });
     expect(validateFeedUrl('not a url')).toEqual({ ok: false, error: 'invalid' });
     expect(validateFeedUrl('ftp://example.com/x')).toEqual({ ok: false, error: 'protocol' });
+    expect(validateFeedUrl('http://example.com/x')).toEqual({ ok: false, error: 'protocol' });
+    expect(validateFeedUrl('https://127.0.0.1/x')).toEqual({ ok: false, error: 'private' });
+    expect(validateFeedUrl('https://news.example.co.il/x')).toEqual({ ok: false, error: 'excluded' });
+    expect(validateFeedUrl('https://www.rt.com/rss')).toEqual({ ok: false, error: 'excluded' });
     expect(validateFeedUrl('javascript:alert(1)')).toEqual({ ok: false, error: 'protocol' });
     expect(validateFeedUrl('https://user:pw@example.com/x')).toEqual({ ok: false, error: 'credentials' });
-    expect(validateFeedUrl('https://localhost/x')).toEqual({ ok: false, error: 'invalid' });
+    expect(validateFeedUrl('https://localhost/x')).toEqual({ ok: false, error: 'private' });
     expect(validateFeedUrl('https://example.com/a.xml', ['https://example.com/a.xml'])).toEqual({ ok: false, error: 'duplicate' });
   });
 });
