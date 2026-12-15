@@ -62,15 +62,15 @@ describe('endpoint bollettini', () => {
   const post = (body: unknown, token?: string) =>
     handle(new Request('https://api.test/api/bulletins', { method: 'POST', body: JSON.stringify(body), headers: token ? { authorization: `Bearer ${token}` } : {} }), env);
 
-  it('latest: 404 se non esiste, poi restituisce quello caricato (anche per slot)', async () => {
-    expect((await handle(new Request('https://api.test/api/bulletins/latest'), env)).status).toBe(404);
+  it('latest: 204 se non esiste, poi restituisce quello caricato (anche per slot)', async () => {
+    expect((await handle(new Request('https://api.test/api/bulletins/latest'), env)).status).toBe(204);
     expect((await handle(new Request('https://api.test/api/bulletins/latest?slot=7am'), env)).status).toBe(400);
     const up = await post({ slot: '07:00', date: '2026-06-15', articles: mk() }, env.UPLOAD_TOKEN);
     expect(up.status).toBe(201);
     const latest = await (await handle(new Request('https://api.test/api/bulletins/latest?slot=07:00'), env)).json();
     expect(latest.bulletin.id).toBe('2026-06-15-07:00');
     expect(latest.articles).toHaveLength(12);
-    expect((await handle(new Request('https://api.test/api/bulletins/latest?slot=20:00'), env)).status).toBe(404);
+    expect((await handle(new Request('https://api.test/api/bulletins/latest?slot=20:00'), env)).status).toBe(204);
     expect((await handle(new Request('https://api.test/api/bulletins/latest'), env)).status).toBe(200);
   });
   it('upload: richiede il token, rifiuta duplicati e dati non validi', async () => {

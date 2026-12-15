@@ -1,4 +1,4 @@
-import { useMemo, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { db } from '../../data/db';
 import { runCleanup } from '../../data/cleanup';
@@ -15,6 +15,10 @@ import { useToast } from '../../ui/Toast';
 import { Toggle } from '../../ui/Toggle';
 import { countryName, topicLabel } from '../../ui/format';
 import { COUNTRIES } from './countries';
+import { api } from '../../sources/api';
+import { serverConfigured } from '../../sources/server';
+import { syncAll } from '../../data/sync';
+import { currentSubscription, disablePush, enablePush, pushSupport, updatePushPrefs } from './push';
 
 function Segmented<T extends string>({ label, value, options, onChange }: { label: string; value: T; options: [T, string][]; onChange: (v: T) => void }) {
   return (
@@ -43,9 +47,35 @@ export default function SettingsPage() {
   const [topicName, setTopicName] = useState('');
   const [days, setDays] = useState<string | null>(null);
 
+  const [subscribed, setSubscribed] = useState(false);
+  const [pushMsg, setPushMsg] = useState('');
+  const [busy, setBusy] = useState(false);
+  const support = pushSupport();
+  useEffect(() => {
+    if (serverConfigured) void currentSubscription().then((x) => setSubscribed(!!x));
+  }, []);
+
   const setTimes = async (times: string[]) => {
     await updateSettings({ bulletinTimes: times });
     await ensureBulletins();
+    if (serverConfigured && times.length) void updatePushPrefs(api, times, s.language).catch(() => {});
+  };
+
+  const togglePush = async () => {
+    setBusy(true);
+    setPushMsg('');
+    try {
+      if (subscribed) {
+        await disablePush(api);
+        setSubscribed(false);
+        return;
+      }
+      const r = await enablePush(api, s.bulletinTimes, s.language);
+      setSubscribed(r === 'ok');
+      if (r !== 'ok') setPushMsg(t(`settings.push.${r}`));
+    } finally {
+      setBusy(false);
+    }
   };
 
   const onAddSource = async (e: FormEvent) => {
@@ -99,6 +129,27 @@ export default function SettingsPage() {
         )}
       </section>
 
+      {serverConfigured && (
+        <section className="section" aria-labelledby="h-push">
+          <h2 id="h-push">{t('settings.push.title')}</h2>
+          <p className="muted">{t('settings.push.explain')}</p>
+          {support === 'needs-install' && <p role="note">{t('settings.push.needsInstall')}</p>}
+          {support === 'unsupported' && <p role="note">{t('settings.push.unsupported')}</p>}
+          {support === 'ok' && (
+            <button className="btn" aria-pressed={subscribed} disabled={busy} onClick={() => void togglePush()}>
+              {subscribed ? t('settings.push.disable') : t('settings.push.enable')}
+            </button>
+          )}
+          <div className="err" role="alert">{pushMsg}</div>
+          <div className="chips" style={{ marginTop: 8 }}>
+            <button className="btn small" onClick={async () => { const r = await syncAll(db, api); toast(r.ok ? t('settings.push.synced', { articles: r.articles, bulletins: r.bulletins }) : t('settings.push.syncFailed')); }}>
+              {t('settings.push.syncNow')}
+            </button>
+            {s.lastSyncAt && <span className="muted">{t('settings.push.lastSync', { when: new Intl.DateTimeFormat(s.language, { dateStyle: 'short', timeStyle: 'short' }).format(s.lastSyncAt) })}</span>}
+          </div>
+        </section>
+      )}
+
       <section className="section" aria-labelledby="h-ret">
         <h2 id="h-ret">{t('settings.retention')}</h2>
         <div className="field">
@@ -113,9 +164,9 @@ export default function SettingsPage() {
             const r = await runCleanup(db, (await db.settings.get('main'))!.retentionDays);
             toast(t('settings.cleaned', { articles: r.articles, bulletins: r.bulletins }));
           }}>{t('settings.cleanNow')}</button>
-          <button className="btn" onClick={async () => { await resetSampleData(); await ensureBulletins(); toast(t('settings.resetDone')); }}>{t('settings.resetSample')}</button>
+          {!serverConfigured && <button className="btn" onClick={async () => { await resetSampleData(); await ensureBulletins(); toast(t('settings.resetDone')); }}>{t('settings.resetSample')}</button>}
         </div>
-        <p className="muted">{t('settings.dataLocal')}</p>
+        <p className="muted">{t(serverConfigured ? 'settings.dataLocalServer' : 'settings.dataLocal')}</p>
       </section>
 
       <section className="section" aria-labelledby="h-src">
@@ -139,7 +190,7 @@ export default function SettingsPage() {
             aria-label={t('settings.customSource')} aria-invalid={!!feedErr} aria-describedby="feed-err" style={{ width: '100%' }} />
           <div id="feed-err" className="err" role="alert">{feedErr}</div>
           <button className="btn" type="submit">{t('common.add')}</button>
-          <div className="muted" style={{ fontSize: '0.85rem' }}>{t('settings.customSourceNote')}</div>
+          <div className="muted" style={{ fontSize: '0.85rem' }}>{t(serverConfigured ? 'settings.customSourceNoteServer' : 'settings.customSourceNote')}</div>
         </form>
       </section>
 

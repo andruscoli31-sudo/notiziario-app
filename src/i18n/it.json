@@ -1,7 +1,29 @@
 {
-  "app": { "name": "Notiziario", "sample": "Dati di esempio", "loading": "Caricamento…" },
-  "nav": { "main": "Navigazione principale", "feed": "Notizie", "sections": "Sezioni", "map": "Mappa", "saved": "Raccolta", "bulletins": "Bollettini", "settings": "Impostazioni" },
-  "common": { "back": "Indietro", "close": "Chiudi", "add": "Aggiungi", "remove": "Rimuovi", "on": "Attivo", "off": "Disattivo", "search": "Cerca", "cancel": "Annulla", "open": "Apri" },
+  "app": {
+    "name": "Notiziario",
+    "sample": "Dati di esempio",
+    "loading": "Caricamento…"
+  },
+  "nav": {
+    "main": "Navigazione principale",
+    "feed": "Notizie",
+    "sections": "Sezioni",
+    "map": "Mappa",
+    "saved": "Raccolta",
+    "bulletins": "Bollettini",
+    "settings": "Impostazioni"
+  },
+  "common": {
+    "back": "Indietro",
+    "close": "Chiudi",
+    "add": "Aggiungi",
+    "remove": "Rimuovi",
+    "on": "Attivo",
+    "off": "Disattivo",
+    "search": "Cerca",
+    "cancel": "Annulla",
+    "open": "Apri"
+  },
   "feed": {
     "empty": "Nessuna notizia da mostrare. Controlla fonti e argomenti nelle impostazioni.",
     "area": "Area",
@@ -26,7 +48,12 @@
     "notFound": "Articolo non trovato (forse è stato rimosso dalla pulizia automatica).",
     "source": "Fonte"
   },
-  "sections": { "title": "Sezioni", "empty": "Nessuna notizia in questa sezione.", "count_one": "{{count}} notizia", "count_other": "{{count}} notizie" },
+  "sections": {
+    "title": "Sezioni",
+    "empty": "Nessuna notizia in questa sezione.",
+    "count_one": "{{count}} notizia",
+    "count_other": "{{count}} notizie"
+  },
   "map": {
     "title": "Mappa",
     "hint": "Tocca un pin per vedere le notizie collegate.",
@@ -44,7 +71,14 @@
     "pin": "{{place}}: {{count}} notizie",
     "customArea": "Area personalizzata",
     "viewArea": "Vista attuale",
-    "world": { "europe": "Europa", "africa": "Africa", "asia": "Asia", "northAmerica": "Nord America", "southAmerica": "Sud America", "oceania": "Oceania" }
+    "world": {
+      "europe": "Europa",
+      "africa": "Africa",
+      "asia": "Asia",
+      "northAmerica": "Nord America",
+      "southAmerica": "Sud America",
+      "oceania": "Oceania"
+    }
   },
   "saved": {
     "title": "Raccolta",
@@ -64,7 +98,8 @@
     "items": "In questo bollettino",
     "gone": "Articolo non più disponibile",
     "at": "ore {{slot}}",
-    "criteria": "Selezionato per importanza, varietà di argomenti e copertura geografica."
+    "criteria": "Selezionato per importanza, varietà di argomenti e copertura geografica.",
+    "opened": "Dalla notifica"
   },
   "settings": {
     "title": "Impostazioni",
@@ -107,11 +142,38 @@
     "validation": {
       "empty": "Inserisci un indirizzo.",
       "invalid": "Indirizzo non valido.",
-      "protocol": "Sono ammessi solo indirizzi http o https.",
+      "protocol": "Sono ammessi solo indirizzi https.",
       "credentials": "L’indirizzo non deve contenere nome utente o password.",
-      "duplicate": "Questa fonte è già presente."
-    }
+      "duplicate": "Questa fonte è già presente.",
+      "excluded": "Questa fonte rientra tra quelle escluse (israeliane o di propaganda).",
+      "private": "Indirizzo non pubblico: non è ammesso."
+    },
+    "push": {
+      "title": "Notifiche",
+      "explain": "Ricevi un avviso quando il bollettino è pronto, agli orari che hai scelto. Il permesso viene chiesto solo quando premi il pulsante. Al server vengono inviati solo la sottoscrizione push del dispositivo, il fuso orario e gli orari; articoli e preferenze restano qui.",
+      "enable": "Attiva le notifiche",
+      "disable": "Disattiva le notifiche",
+      "needsInstall": "Su iPhone le notifiche funzionano con iOS 16.4 o successivo e solo dopo aver aggiunto l’app alla schermata Home (Condividi → Aggiungi a Home), poi riaprendola da lì.",
+      "unsupported": "Questo browser non supporta le notifiche push.",
+      "denied": "Permesso negato. Puoi riattivarlo dalle impostazioni del browser per questo sito.",
+      "error": "Non è stato possibile attivare le notifiche. Riprova più tardi.",
+      "syncNow": "Aggiorna ora",
+      "synced": "Aggiornato: {{articles}} nuovi articoli, {{bulletins}} nuovi bollettini.",
+      "syncFailed": "Server non raggiungibile: restano i dati salvati sul dispositivo.",
+      "lastSync": "Ultimo aggiornamento: {{when}}"
+    },
+    "customSourceNoteServer": "Solo https. L’indirizzo viene inviato al server per leggere il feed; le fonti israeliane e di propaganda sono escluse.",
+    "dataLocalServer": "Articoli, preferenze, raccolta e archivio restano su questo dispositivo. Al server vanno solo gli id delle fonti (e gli indirizzi di quelle personali) per leggere i feed."
   },
-  "topics": { "geopolitics": "Geopolitica", "science": "Scienza e scoperte", "economy": "Economia", "environment": "Ambiente e clima" },
-  "time": { "now": "adesso", "min": "{{count}} min fa", "hours": "{{count}} h fa" }
+  "topics": {
+    "geopolitics": "Geopolitica",
+    "science": "Scienza e scoperte",
+    "economy": "Economia",
+    "environment": "Ambiente e clima"
+  },
+  "time": {
+    "now": "adesso",
+    "min": "{{count}} min fa",
+    "hours": "{{count}} h fa"
+  }
 }

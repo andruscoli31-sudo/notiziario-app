@@ -78,6 +78,9 @@ export interface Settings {
   bulletinTimes: string[]; // fino a 3
   readerFontSize: number; // percentuale, 100 = normale
   lastCleanupAt?: number;
+  /** 'server' dopo il collegamento al Worker (articoli reali); 'sample' = dati di esempio. */
+  dataMode?: 'sample' | 'server';
+  lastSyncAt?: number;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -86,7 +89,7 @@ export const DEFAULT_SETTINGS: Settings = {
   animations: 'calm',
   language: 'it',
   retentionDays: 30,
-  bulletinTimes: ['07:00', '13:00', '19:00'],
+  bulletinTimes: ['07:00', '20:00'],
   readerFontSize: 100,
 };
 

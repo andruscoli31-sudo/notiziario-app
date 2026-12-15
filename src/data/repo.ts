@@ -1,7 +1,10 @@
 import { db, type NotiziarioDB } from './db';
 import { runCleanup } from './cleanup';
 import { DEFAULT_SETTINGS, DAY_MS, MAX_BULLETIN_TIMES, type Article, type Bulletin, type Settings, type Topic } from './models';
-import { BUILTIN_SOURCES, BUILTIN_TOPICS, buildSampleArticles } from '../sources/sample';
+import { BUILTIN_TOPICS, buildSampleArticles } from '../sources/sample';
+import { initialSources } from '../sources/catalog';
+import { serverConfigured } from '../sources/server';
+import { migrateToServerMode } from './sync';
 import { dayKey, isValidSlot, selectBulletinArticles, slotTimestamp } from '../features/bulletins/generate';
 
 export async function getSettings(d: NotiziarioDB = db): Promise<Settings> {
@@ -20,10 +23,10 @@ export async function seedIfEmpty(d: NotiziarioDB = db, now = Date.now(), lang?:
   const existing = await d.settings.get('main');
   if (existing) return;
   await d.transaction('rw', [d.settings, d.sources, d.topics, d.articles], async () => {
-    await d.settings.put({ ...DEFAULT_SETTINGS, language: lang ?? DEFAULT_SETTINGS.language });
-    await d.sources.bulkPut(BUILTIN_SOURCES);
+    await d.settings.put({ ...DEFAULT_SETTINGS, language: lang ?? DEFAULT_SETTINGS.language, dataMode: serverConfigured ? 'server' : 'sample' });
+    await d.sources.bulkPut(initialSources());
     await d.topics.bulkPut(BUILTIN_TOPICS);
-    await d.articles.bulkPut(buildSampleArticles(now));
+    if (!serverConfigured) await d.articles.bulkPut(buildSampleArticles(now));
   });
 }
 
@@ -149,6 +152,7 @@ export async function ensureBulletins(d: NotiziarioDB = db, now = Date.now(), da
 export async function bootstrap(d: NotiziarioDB = db, now = Date.now()) {
   const lang = typeof navigator !== 'undefined' && navigator.language?.toLowerCase().startsWith('en') ? 'en' : 'it';
   await seedIfEmpty(d, now, lang);
+  if (serverConfigured) await migrateToServerMode(d, initialSources());
   const s = await getSettings(d);
   await runCleanup(d, s.retentionDays, now);
   await ensureBulletins(d, now);

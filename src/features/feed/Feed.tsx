@@ -7,6 +7,7 @@ import { useLive } from '../../data/useLive';
 import { useAreaFilter, useSettings } from '../../app/providers';
 import { useArticleActions } from '../../ui/useArticleActions';
 import { Icon } from '../../ui/Icon';
+import { serverConfigured } from '../../sources/server';
 import { assetUrl, formatDate, topicLabel } from '../../ui/format';
 import { m } from '../../ui/motion';
 import type { Article, Source, Topic } from '../../data/models';
@@ -45,7 +46,7 @@ export default function Feed() {
             {t('feed.myCountries')}
           </button>
         )}
-        <span className="chip" style={{ marginLeft: 'auto', pointerEvents: 'none' }}>{t('app.sample')}</span>
+        {!serverConfigured && <span className="chip" style={{ marginLeft: 'auto', pointerEvents: 'none' }}>{t('app.sample')}</span>}
       </div>
       {articles && list.length === 0 && <p className="empty">{t('feed.empty')}</p>}
       {list.map((a, i) => (

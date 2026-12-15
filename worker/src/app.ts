@@ -37,7 +37,7 @@ export async function handle(req: Request, env: Env): Promise<Response> {
       const slot = url.searchParams.get('slot') ?? undefined;
       if (slot && !isValidSlot(slot)) return reply(json({ error: 'invalid-slot' }, 400));
       const latest = await readLatest(env, slot);
-      return latest ? reply(json(latest, 200, { 'cache-control': 'public, max-age=60' })) : reply(json({ error: 'no-bulletin' }, 404));
+      return latest ? reply(json(latest, 200, { 'cache-control': 'public, max-age=60' })) : reply(new Response(null, { status: 204 }));
     }
 
     if (url.pathname === API_PATHS.uploadBulletin && req.method === 'POST') {

@@ -8,7 +8,7 @@ export const serverConfigured = API_URL !== '';
 export function createServerApi(baseUrl: string, fetchImpl: typeof fetch = (...a) => fetch(...a)): NewsApi {
   const call = async <T>(path: string, init?: RequestInit): Promise<T> => {
     const res = await fetchImpl(baseUrl + path, { ...init, headers: { 'content-type': 'application/json', ...init?.headers }, credentials: 'omit', referrerPolicy: 'no-referrer' });
-    if (res.status === 404 && path.startsWith(API_PATHS.latestBulletin)) return null as T;
+    if (res.status === 204) return null as T; // nessun bollettino ancora (204 evita errori in console)
     if (!res.ok) throw new Error(`api-${res.status}`);
     return (await res.json()) as T;
   };
