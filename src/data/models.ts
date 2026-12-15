@@ -1,6 +1,8 @@
 export type Theme = 'auto' | 'light' | 'dark';
 export type Animations = 'calm' | 'lively';
 export type Lang = 'it' | 'en';
+/** Lingua dei contenuti (può essere diversa da quella dell'interfaccia). */
+export type ContentLang = Lang | 'fr';
 
 export interface Geo {
   lat: number;
@@ -21,7 +23,7 @@ export interface Article {
   topics: string[];
   countries: string[]; // ISO 3166-1 alpha-2
   geo?: Geo;
-  language: Lang;
+  language: ContentLang;
   savedAt?: number;
   readAt?: number;
   /** 0..1, assegnata dalla fonte/server; usata dai bollettini. */
@@ -32,7 +34,7 @@ export interface Source {
   id: string;
   name: string;
   feedUrl: string;
-  language: Lang;
+  language: ContentLang;
   category: string;
   enabled: boolean;
   builtin: boolean;

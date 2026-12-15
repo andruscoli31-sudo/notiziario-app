@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>World</title>
+  <entry>
+    <title>EU leaders agree energy deal at Brussels summit</title>
+    <link rel="alternate" href="https://example.test/bbc/1"/>
+    <id>bbc-1</id>
+    <updated>2026-06-15T07:10:00Z</updated>
+    <summary>European leaders have agreed an energy deal at the Brussels summit, sharing grids and storage.</summary>
+  </entry>
+  <entry>
+    <title>Glacier loss in Iceland hits record, scientists say</title>
+    <link href="https://example.test/bbc/2"/>
+    <id>bbc-2</id>
+    <updated>2026-06-15T04:00:00Z</updated>
+    <summary>A new survey in Iceland shows record ice loss as climate warming accelerates.</summary>
+  </entry>
+</feed>

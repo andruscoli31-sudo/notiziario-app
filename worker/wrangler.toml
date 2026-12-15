@@ -1,0 +1,14 @@
+name = "notiziario-api"
+main = "src/index.ts"
+compatibility_date = "2025-09-01"
+
+[vars]
+# Origine della PWA (solo schema+host, senza percorso). Aggiungi http://localhost:5173 per lo sviluppo.
+ALLOWED_ORIGINS = "https://andruscoli31-sudo.github.io"
+# La generazione automatica dei bollettini da feed reali resta spenta finché non la abiliti tu.
+AUTO_BULLETINS = "false"
+VAPID_SUBJECT = "https://andruscoli31-sudo.github.io/notiziario-app/"
+# VAPID_PUBLIC_KEY: vedi README (non è un segreto, ma dipende dalla tua coppia di chiavi).
+VAPID_PUBLIC_KEY = ""
+
+# Secret (mai qui): VAPID_PRIVATE_KEY, UPLOAD_TOKEN  →  npx wrangler secret put NOME
