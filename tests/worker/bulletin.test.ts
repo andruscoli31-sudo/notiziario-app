@@ -40,7 +40,8 @@ describe('ensureBulletin e generazione automatica', () => {
   });
   it('accesa: genera una sola volta per slot', async () => {
     const env = makeEnv({ AUTO_BULLETINS: 'true' });
-    const xml = (n: number) => `<rss><channel>${Array.from({ length: 14 }, (_, i) => `<item><title>Notizia ${n}-${i} su Francia vertice energia accordo ${'xyzw'[i % 4]}${i}${n}</title><link>https://t.test/${n}/${i}</link><pubDate>Mon, 15 Jun 2026 04:00:00 GMT</pubDate></item>`).join('')}</channel></rss>`;
+    const WORDS = ['cobalto', 'giacimenti', 'ciclismo', 'turismo', 'vulcano', 'robotica', 'mercato', 'biblioteca', 'ferrovie', 'pescatori', 'orchestra', 'idrogeno', 'satellite', 'agricoltura'];
+    const xml = (n: number) => `<rss><channel>${WORDS.map((w, i) => `<item><title>Fonte${n} racconta ${w} ${WORDS[(i + 5) % 14]} ${WORDS[(i + 9) % 14]}${n}</title><link>https://t.test/${n}/${i}</link><pubDate>Mon, 15 Jun 2026 04:00:00 GMT</pubDate></item>`).join('')}</channel></rss>`;
     const o = Object.fromEntries(['ansa', 'bbc'].map((id, k) => [id, `https://f.test/${id}${k}`]));
     const s = stubFetch({ 'https://f.test/ansa0': xml(1), 'https://f.test/bbc1': xml(2) });
     restore = s.restore;
