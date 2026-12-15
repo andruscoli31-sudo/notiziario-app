@@ -39,6 +39,8 @@ export interface PushSubscribeRequest {
   times: string[];
   /** Nome IANA, es. "Europe/Rome". */
   timeZone: string;
+  /** Lingua del testo della notifica (default it). */
+  lang?: 'it' | 'en';
 }
 export interface PushSubscribeResponse {
   ok: boolean;

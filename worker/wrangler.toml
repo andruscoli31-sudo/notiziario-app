@@ -13,6 +13,10 @@ VAPID_PUBLIC_KEY = ""
 
 # Secret (mai qui): VAPID_PRIVATE_KEY, UPLOAD_TOKEN  →  npx wrangler secret put NOME
 
+# Cron Trigger ogni 5 minuti (UTC). Gli orari degli utenti sono confrontati in ora locale, ora legale inclusa.
+[triggers]
+crons = ["*/5 * * * *"]
+
 # Workers KV: sottoscrizioni push, bollettini, marcatori di invio.
 # Crea il namespace con `npx wrangler kv namespace create STORE` e incolla qui l'id restituito.
 [[kv_namespaces]]

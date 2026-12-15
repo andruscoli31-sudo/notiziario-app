@@ -4,7 +4,8 @@ import { allowRequest, corsHeaders, json, readJson, safeEqual } from './http';
 import { loadFeeds } from './feeds';
 import { acceptUpload, readLatest } from './bulletin';
 import { isValidSlot } from './time';
-import type { BulletinUploadRequest } from '../../src/sources/types';
+import { removeSub, saveSub, validateSubscription } from './subs';
+import type { BulletinUploadRequest, PushSubscribeRequest, PushUnsubscribeRequest } from '../../src/sources/types';
 
 export const VERSION = '0.2.0';
 const csv = (v: string | null) => (v ? v.split(',').map((s) => s.trim()).filter(Boolean).slice(0, 20) : []);
@@ -48,6 +49,23 @@ export async function handle(req: Request, env: Env): Promise<Response> {
       if (!body) return reply(json({ error: 'invalid-body' }, 400));
       const res = await acceptUpload(env, body);
       return reply(res.ok ? json(res, 201) : json(res, res.error === 'already-exists' ? 409 : 400));
+    }
+
+    if (url.pathname === API_PATHS.vapidKey && req.method === 'GET') {
+      return env.VAPID_PUBLIC_KEY ? reply(json({ key: env.VAPID_PUBLIC_KEY }, 200, { 'cache-control': 'public, max-age=3600' })) : reply(json({ error: 'push-disabled' }, 503));
+    }
+
+    if (url.pathname === API_PATHS.subscribe && req.method === 'POST') {
+      const v = validateSubscription(await readJson<PushSubscribeRequest>(req, 5000));
+      if (!v.ok) return reply(json({ error: v.error }, 400));
+      await saveSub(env, v.sub);
+      return reply(json({ ok: true }, 201));
+    }
+    if (url.pathname === API_PATHS.subscribe && req.method === 'DELETE') {
+      const b = await readJson<PushUnsubscribeRequest>(req, 2000);
+      if (!b || typeof b.endpoint !== 'string' || b.endpoint.length > 1000) return reply(json({ error: 'invalid-body' }, 400));
+      await removeSub(env, b.endpoint);
+      return reply(json({ ok: true }));
     }
 
     return reply(json({ error: 'not-found' }, 404));
