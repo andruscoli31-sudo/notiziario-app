@@ -23,7 +23,7 @@ export function makeEnv(over: Partial<Env> = {}): Env & { STORE: MemoryKV } {
     VAPID_PUBLIC_KEY: '',
     VAPID_PRIVATE_KEY: '',
     VAPID_SUBJECT: 'mailto:test@example.test',
-    UPLOAD_TOKEN: 'secret-token-for-tests',
+    UPLOAD_TOKEN: 'test-only-token-0123456789abcdef',
     ...over,
   } as Env & { STORE: MemoryKV };
 }

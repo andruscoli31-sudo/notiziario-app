@@ -6,7 +6,7 @@ import { annotateGeo } from '../../worker/src/geo';
 import { classifyTopics } from '../../worker/src/topics';
 import { checkCustomFeedUrl, isExcludedHost, APPROVED } from '../../worker/src/feeds';
 import { dedupeStories, sameStory, scoreImportance, titleTokens } from '../../worker/src/importance';
-import { handle } from '../../worker/src/index';
+import { handle } from '../../worker/src/app';
 import { makeEnv, stubFetch } from './helpers';
 
 const fx = (n: string) => readFileSync(new URL(`./fixtures/${n}`, import.meta.url), 'utf8');
