@@ -26,7 +26,7 @@ npm run e2e        # Playwright (compila e avvia il preview da solo)
 
 Build completamente statica con percorsi relativi e `HashRouter`: funziona in qualsiasi sottocartella.
 
-- **GitHub Pages**: Settings → Pages → Source: *GitHub Actions*; il workflow `.github/workflows/deploy.yml` pubblica a ogni push su `main`.
+- **GitHub Pages (da branch)**: la versione compilata sta nella cartella `docs/` e Pages la serve così com'è. Nel repository: *Settings → Pages → Build and deployment → Source: Deploy from a branch*, poi *Branch: `main`*, *cartella: `/docs`*, *Save*. Dopo ogni modifica al codice dell'app bisogna ricompilare e committare `docs/` (`npm run build:pages`, poi `git add docs` e commit): senza GitHub Actions non c'è una compilazione automatica.
 - **Vercel**: importa il repository; Build command `npm run build`, Output directory `dist`.
 
 Per installare la PWA serve HTTPS (Pages e Vercel lo forniscono).
@@ -91,7 +91,7 @@ Tutti i comandi vanno dati in un terminale **nella cartella del progetto** (quel
 6. **Controlla `worker/wrangler.toml`**: `ALLOWED_ORIGINS` deve essere l'indirizzo della PWA senza percorso (`https://andruscoli31-sudo.github.io`); per provare in locale aggiungi `,http://localhost:5173`.
 7. **Pubblica il Worker**: `npm run worker:deploy`. Alla fine stampa l'indirizzo, del tipo `https://notiziario-api.<tuo-nome>.workers.dev`. Aprendo `<indirizzo>/health` deve comparire `{"ok":true,...}`.
 8. **Verifica i feed reali** (non è stato possibile farlo dall'ambiente di sviluppo): `npm run check-feeds`. Se qualche riga dice `KO`, correggi l'URL in `worker/sources.json`; con `node scripts/check-feeds.mjs --write` il campo `verified` viene aggiornato.
-9. **Collega l'app**: su GitHub, nel repository, *Settings → Secrets and variables → Actions → Variables → New repository variable*: nome `VITE_API_URL`, valore l'indirizzo del Worker (senza `/` finale). Poi *Actions → Deploy su GitHub Pages → Run workflow*. (Prima verifica che *Settings → Pages → Source* sia **GitHub Actions**.)
+9. **Collega l'app**: ricompila la versione pubblicata indicando l'indirizzo del Worker (senza `/` finale). Su macOS/Linux: `VITE_API_URL=https://notiziario-api.<tuo-nome>.workers.dev npm run build:pages`. Su Windows (PowerShell): `$env:VITE_API_URL="https://notiziario-api.<tuo-nome>.workers.dev"; npm run build:pages`. Poi committa e invia la cartella `docs/` (`git add docs`, `git commit -m "Ricompila l'app"`, `git push`) e, dopo il merge su `main`, Pages la pubblica da sola.
 10. **Pubblicazione automatica del Worker** (Workers Builds): nel pannello Cloudflare, *Workers & Pages → notiziario-api → Settings → Builds → Connect*, scegli il repository, branch `main`; *Root directory* `/`; *Build command* `npm ci`; *Deploy command* `npx wrangler deploy --config worker/wrangler.toml`.
 
 ### Costi e limiti (piano gratuito)
