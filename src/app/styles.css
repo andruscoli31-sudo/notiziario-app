@@ -53,7 +53,7 @@ a { color: var(--accent); }
 }
 .tab {
   flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  font-size: 0.7rem; text-decoration: none; color: var(--muted); min-width: 44px;
+  font-size: 0.65rem; text-decoration: none; color: var(--muted); min-width: 0; padding: 0 1px; white-space: nowrap;
 }
 .tab[aria-current='page'] { color: var(--accent); font-weight: 700; }
 
@@ -155,7 +155,9 @@ input[type='text'], input[type='search'], input[type='url'], input[type='number'
 
 /* Mappa */
 .map-wrap { position: relative; height: 100%; display: flex; flex-direction: column; }
-.map-tools { padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 8px; }
+.map-tools .chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 2px; }
+.map-tools .chip { flex: none; }
+.map-tools { padding: 8px 12px; background: var(--bg); border-bottom: 1px solid var(--hairline); display: flex; flex-direction: column; gap: 6px; }
 .map-canvas { flex: 1; min-height: 240px; background: var(--surface); }
 .pin { background: var(--accent); color: var(--on-accent); border: 2px solid #fff; border-radius: 50%; font: 700 12px/1 var(--sans); display: flex; align-items: center; justify-content: center; box-shadow: 0 1px 4px rgb(0 0 0 / 0.5); }
 .sheet { position: absolute; left: 0; right: 0; bottom: 0; max-height: 60%; overflow-y: auto; background: var(--bg); border-top: 1px solid var(--border); border-radius: 16px 16px 0 0; padding: 12px 16px 16px; box-shadow: var(--shadow); z-index: 1000; }

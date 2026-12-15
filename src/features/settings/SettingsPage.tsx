@@ -12,6 +12,7 @@ import { useSettings } from '../../app/providers';
 import { validateFeedUrl } from '../../sources/validate';
 import { PageTransition } from '../../ui/motion';
 import { useToast } from '../../ui/Toast';
+import { Toggle } from '../../ui/Toggle';
 import { countryName, topicLabel } from '../../ui/format';
 import { COUNTRIES } from './countries';
 
@@ -123,13 +124,10 @@ export default function SettingsPage() {
         <ul className="list">
           {sources?.map((src) => (
             <li key={src.id}>
-              <label className="switch grow">
-                <input type="checkbox" checked={src.enabled} onChange={(e) => void setSourceEnabled(src.id, e.target.checked)} />
-                <span>
-                  {src.name}
-                  <small>{src.excludedReason ? t(`settings.excluded_${src.excludedReason}`) : src.feedUrl}</small>
-                </span>
-              </label>
+              <Toggle checked={src.enabled} onChange={(v) => void setSourceEnabled(src.id, v)}>
+                {src.name}
+                <small>{src.excludedReason ? t(`settings.excluded_${src.excludedReason}`) : src.feedUrl}</small>
+              </Toggle>
               {!src.builtin && <button className="btn small" aria-label={`${t('common.remove')} ${src.name}`} onClick={() => void removeSource(src.id)}>✕</button>}
             </li>
           ))}
@@ -150,10 +148,7 @@ export default function SettingsPage() {
         <ul className="list">
           {topics?.map((tp) => (
             <li key={tp.id}>
-              <label className="switch grow">
-                <input type="checkbox" checked={tp.enabled} onChange={(e) => void setTopicEnabled(tp.id, e.target.checked)} />
-                <span>{topicLabel(tp, t)}</span>
-              </label>
+              <Toggle checked={tp.enabled} onChange={(v) => void setTopicEnabled(tp.id, v)}>{topicLabel(tp, t)}</Toggle>
               {!tp.builtin && <button className="btn small" aria-label={`${t('common.remove')} ${tp.name}`} onClick={() => void removeTopic(tp.id)}>✕</button>}
             </li>
           ))}
